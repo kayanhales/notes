@@ -32,19 +32,20 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 <style>
 	.toc {
-		display: none;
-		position: fixed;
-		top: 8em;
-		left: calc(50% + 340px);
-		width: 220px;
-		max-height: calc(100vh - 10em);
-		overflow-y: auto;
-	}
-	@media (min-width: 1280px) {
-		.toc {
-			display: block;
-		}
-	}
+    display: none;
+    position: fixed;
+    top: 9rem;
+    left: calc(50% + 380px);
+    width: 220px;
+    max-height: calc(100vh - 11rem);
+    overflow-y: auto;
+}
+
+@media (min-width: 1280px) {
+    .toc {
+        display: block;
+    }
+}
 	.toc-label {
 		margin: 0 0 0.6em 0;
 		font-size: 0.7em;

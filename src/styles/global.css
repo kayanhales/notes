@@ -249,16 +249,24 @@ a.tag-pill.is-active {
 	background: rgb(var(--btn-bg));
 	color: #fff;
 }
+
 #reading-progress {
-	position: fixed;
-	top: 0;
-	left: 0;
-	height: 3px;
-	width: 0%;
-	background: linear-gradient(90deg, rgb(var(--heading)), rgb(var(--accent2)));
-	z-index: 100;
-	transition: width 0.1s linear;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    z-index: 9999;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgb(var(--rose)),
+        rgb(var(--lavender)),
+        rgb(var(--sage))
+    );
+    transition: width 0.1s ease;
 }
+
 @media (max-width: 720px) {
 	main {
 		padding: 1em;
