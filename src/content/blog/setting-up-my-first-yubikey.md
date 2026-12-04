@@ -10,6 +10,7 @@ tags:
   - yubikey
   - bitwarden
   - passkeys
+category: technology
 ---
 
 I bought my first YubiKey today, and I had a lot of questions. Do I need an app? Does it replace my password? Should I remove SMS verification? Do I need to eject it before unplugging it?

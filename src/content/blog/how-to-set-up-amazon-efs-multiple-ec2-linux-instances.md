@@ -9,6 +9,7 @@ tags:
   - aws
   - linux
   - devops
+category: technology
 ---
 
 > Originally written in 2021. Updated in 2026 with current AWS

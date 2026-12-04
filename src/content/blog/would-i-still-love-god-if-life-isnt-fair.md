@@ -8,6 +8,7 @@ tags:
   - grace
   - legalism
 draft: false
+category: faith
 ---
 
 I was reading the opening chapters of 1 Kings, and I could not get past what felt like an obvious injustice.

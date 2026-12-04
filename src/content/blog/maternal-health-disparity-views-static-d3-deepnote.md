@@ -12,6 +12,7 @@ tags:
 - plotly
 - polars
 - deepnote
+category: research
 ---
 
 > Field notes from a data science Master's student exploring public health

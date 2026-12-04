@@ -11,6 +11,7 @@ tags:
   - pixel
   - iphone
   - troubleshooting
+category: technology
 ---
 >How I Troubleshot Missing iPhone Texts After Switching to Android.
 
