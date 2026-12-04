@@ -1,49 +1,171 @@
+
 ---
-const today = new Date();
 import SocialLinks from './SocialLinks.astro';
+import { SITE_TITLE, SITE_TAGLINE } from '../consts';
+
+const year = new Date().getFullYear();
 ---
 
-<footer>
-	<div class="footer-content">
-		<span class="copyright">&copy; {today.getFullYear()} Kayan Clarke. All rights reserved.</span>
-		<SocialLinks />
-	</div>
+<footer class="site-footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+            <a href="/" class="footer-name">
+                {SITE_TITLE}
+            </a>
+
+            <p class="footer-tagline">
+                {SITE_TAGLINE}
+            </p>
+
+            <p class="footer-description">
+                An independent personal digital garden.
+            </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <span class="footer-label">Explore</span>
+
+            <a href="/">Home</a>
+            <a href="/blog/">Notes</a>
+            <a href="/about/">About</a>
+            <a href="/tags/">Tags</a>
+        </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span class="copyright">
+            &copy; {year} {SITE_TITLE}
+        </span>
+
+        <SocialLinks />
+    </div>
+
 </footer>
+
 <style>
-	footer {
-		width: 600px;
-		max-width: calc(100% - 2em);
-		margin: 0 auto;
-		padding: 2em 1em 4em 1em;
-		color: rgb(var(--gray));
-		text-align: center;
-	}
-	.footer-content {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-wrap: wrap;
-		gap: 0.75em;
-	}
-	.copyright {
-		font-size: 0.75em;
-	}
-	.footer-content :global(.social-links) {
-		display: flex;
-		align-items: center;
-		gap: 0.6em;
-		margin: 0;
-	}
-	.footer-content :global(.social-links a) {
-		display: flex;
-		text-decoration: none;
-		color: rgb(var(--gray));
-	}
-	.footer-content :global(.social-links a:hover) {
-		color: rgb(var(--accent));
-	}
-	.footer-content :global(.social-links svg) {
-		width: 13px;
-		height: 13px;
-	}
+    .site-footer {
+        width: var(--page-width);
+        max-width: calc(100% - 2em);
+        margin: 0 auto;
+        padding: 2.5rem 1rem 3rem;
+        border-top: 1px solid rgb(var(--gray-light));
+        color: rgb(var(--gray));
+        box-sizing: border-box;
+    }
+
+    .footer-main {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .footer-name {
+        font-family: var(--font-logo);
+        font-size: 2rem;
+        color: rgb(var(--heading));
+        text-decoration: none;
+    }
+
+    .footer-tagline {
+        font-family: var(--font-heading);
+        font-size: 1.1rem;
+        color: rgb(var(--heading));
+        margin: 0.5rem 0;
+    }
+
+    .footer-description {
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    .footer-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+        min-width: 100px;
+    }
+
+    .footer-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: rgb(var(--accent));
+        margin-bottom: 0.5rem;
+    }
+
+    .footer-nav a {
+        color: rgb(var(--gray-dark));
+        font-size: 0.85rem;
+        text-decoration: none;
+    }
+
+    .footer-nav a:hover {
+        color: rgb(var(--accent));
+        text-decoration: underline;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgb(var(--gray-light));
+    }
+
+    .copyright {
+        font-size: 0.75rem;
+    }
+
+    .footer-bottom :global(.social-links) {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin: 0;
+    }
+
+    .footer-bottom :global(.social-links a) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 24px;
+        min-height: 24px;
+        color: rgb(var(--gray));
+        text-decoration: none;
+    }
+
+    .footer-bottom :global(.social-links a:hover) {
+        color: rgb(var(--accent));
+    }
+
+    .footer-bottom :global(.social-links svg) {
+        width: 17px;
+        height: 17px;
+    }
+
+    @media (max-width: 600px) {
+        .footer-main {
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .footer-nav {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 0.75rem 1rem;
+        }
+
+        .footer-label {
+            width: 100%;
+            margin-bottom: 0;
+        }
+    }
 </style>

@@ -24,7 +24,7 @@ const socialLinks = [
     {
         socialLinks.map((link) => { // or socialLinks.map
             return (
-                <a href={link.href} target="_blank">
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
                     <span class="sr-only">{link.descr}</span>
                     <svg viewBox={link.viewBox} aria-hidden="true" width="32" height="32">
                         <path fill="currentColor" d={link.path}></path>
