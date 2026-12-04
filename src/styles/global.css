@@ -282,3 +282,44 @@ a.tag-pill.is-active {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
+
+
+/* Category colors */
+
+.category-lavender {
+    --category-bg: rgba(var(--lavender), 0.23);
+}
+
+.category-sage {
+    --category-bg: rgba(var(--sage), 0.18);
+}
+
+.category-rose {
+    --category-bg: rgba(var(--rose), 0.18);
+}
+
+.category-sand {
+    --category-bg: rgb(var(--sand));
+}
+
+.category-neutral {
+    --category-bg: rgba(var(--gray), 0.12);
+}
+
+.category-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: var(--category-bg);
+    color: rgb(var(--heading));
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.category-label:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,23 @@
+
+---
+import { TOPICS } from '../topics';
+
+interface Props {
+    category: string;
+}
+
+const { category } = Astro.props;
+const topic = TOPICS.find((item) => item.id === category);
+---
+
+{topic && (
+    <a
+        href={`/topics/${topic.id}/`}
+        class:list={[
+            'category-label',
+            `category-${topic.color}`,
+        ]}
+    >
+        {topic.title}
+    </a>
+)}
