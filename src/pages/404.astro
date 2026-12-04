@@ -1,0 +1,174 @@
+
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <BaseHead
+            title={`Page not found | ${SITE_TITLE}`}
+            description="This little corner of the garden hasn't been planted yet."
+        />
+        <meta name="robots" content="noindex" />
+    </head>
+
+    <body>
+        <Header />
+
+        <main class="not-found">
+
+            <svg
+                class="sprout"
+                viewBox="0 0 120 110"
+                aria-hidden="true"
+            >
+                <circle
+                    cx="60" cy="55" r="49"
+                    fill="rgba(var(--lavender), 0.23)"
+                />
+
+                <path
+                    d="M60 91 Q55 62 63 35"
+                    stroke="rgb(var(--sage))"
+                    stroke-width="3"
+                    fill="none"
+                    stroke-linecap="round"
+                />
+
+                <path
+                    d="M60 69 Q28 69 28 43 Q57 41 60 69"
+                    fill="rgb(var(--sage))"
+                    opacity="0.65"
+                />
+
+                <path
+                    d="M61 53 Q91 54 94 25 Q65 25 61 53"
+                    fill="rgb(var(--sage))"
+                />
+
+                <path
+                    d="M60 89 Q78 77 89 84"
+                    fill="none"
+                    stroke="rgb(var(--sage))"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                />
+            </svg>
+
+            <span class="eyebrow">
+                404 · A little lost
+            </span>
+
+            <h1>
+                Not everything in the garden
+                has grown yet.
+            </h1>
+
+            <p class="description">
+                The page you're looking for may have moved,
+                or perhaps it hasn't been planted yet.
+            </p>
+
+            <div class="actions">
+                <a href="/" class="btn">
+                    Return home
+                </a>
+
+                <a href="/blog/" class="secondary-btn">
+                    Explore notes →
+                </a>
+            </div>
+
+        </main>
+
+        <Footer />
+    </body>
+</html>
+
+<style>
+    .not-found {
+        width: var(--content-width);
+        min-height: 55vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-top: 4rem;
+        padding-bottom: 5rem;
+    }
+
+    .sprout {
+        width: 130px;
+        height: auto;
+        margin-bottom: 1.5rem;
+    }
+
+    .eyebrow {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: rgb(var(--accent));
+        margin-bottom: 1.25rem;
+    }
+
+    h1 {
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        line-height: 1.2;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+        margin: 0 0 1.5rem;
+    }
+
+    .description {
+        max-width: 450px;
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: rgb(var(--gray));
+        margin-bottom: 2rem;
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .actions .btn,
+    .secondary-btn {
+        display: inline-block;
+        padding: 0.8rem 1.3rem;
+        font-size: 0.9rem;
+        text-decoration: none;
+    }
+
+    .secondary-btn {
+        border: 1px solid rgb(var(--gray-light));
+        border-radius: var(--radius);
+        color: rgb(var(--accent));
+        font-weight: 700;
+    }
+
+    .secondary-btn:hover {
+        border-color: rgb(var(--accent));
+        background: rgb(var(--card-bg));
+    }
+
+    @media (max-width: 600px) {
+        .not-found {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .sprout {
+            width: 100px;
+        }
+    }
+</style>
