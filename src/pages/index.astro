@@ -67,28 +67,35 @@ const featuredTopics = TOPICS.filter(
                     <p>Follow whichever curiosity speaks to you.</p>
                 </div>
 
-                <div class="topic-grid">
-                    {featuredTopics.map((topic) => (
-                        <a
-                            href={`/topics/${topic.id}/`}
-                            class:list={['topic-card', topic.color]}
-                        >
-                            <div class="topic-top">
-                                <h3>{topic.title}</h3>
-                                <span aria-hidden="true">↗</span>
-                            </div>
+                
+<div class="topic-grid">
+    {featuredTopics.map((topic) => {
+        const count = posts.filter(
+            (post) => post.data.category === topic.id
+        ).length;
 
-                            <p>{topic.description}</p>
-
-                            <span class="topic-count">
-                                {posts.filter(
-                                    (post) =>
-                                        post.data.category === topic.id
-                                ).length} notes
-                            </span>
-                        </a>
-                    ))}
+        return (
+            <a
+                href={`/topics/${topic.id}/`}
+                class:list={['topic-card', topic.color]}
+            >
+                <div class="topic-top">
+                    <h3>{topic.title}</h3>
+                    <span aria-hidden="true">↗</span>
                 </div>
+
+                <p>{topic.description}</p>
+
+                <span class="topic-count">
+    {count === 0
+        ? 'Coming soon'
+        : `${count} ${count === 1 ? 'note' : 'notes'}`}
+</span>
+            </a>
+        );
+    })}
+</div>
+
 
                 <a href="/topics/life/" class="life-link">
                     Also exploring life, career & immigration →
@@ -151,7 +158,7 @@ const featuredTopics = TOPICS.filter(
 
     .hero {
         max-width: 780px;
-        padding: 2rem 0 4rem;
+        padding: 2rem 0 2rem;
     }
 
     .eyebrow {
@@ -170,6 +177,7 @@ const featuredTopics = TOPICS.filter(
         letter-spacing: -0.035em;
         margin: 0 0 1.5rem;
         max-width: 760px;
+		text-wrap: balance;
     }
 
     .hero-description {
@@ -227,6 +235,7 @@ const featuredTopics = TOPICS.filter(
     .topic-card:hover {
         transform: translateY(-3px);
         border-color: rgb(var(--accent));
+		box-shadow: 0 6px 20px rgba(var(--black), 0.07);
     }
 
     .topic-card.lavender {
