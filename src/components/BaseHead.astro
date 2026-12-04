@@ -4,7 +4,6 @@
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import { ClientRouter } from 'astro:transitions';
-import FallbackImage from '../assets/blog-placeholder-1.jpg';
 import { SITE_TITLE } from '../consts';
 import { Font } from 'astro:assets';
 
@@ -17,8 +16,12 @@ interface Props {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage, ogImage } = Astro.props;
-const resolvedImage = ogImage ?? new URL(image.src, Astro.url).toString();
+const { title, description, image, ogImage } = Astro.props;
+
+const resolvedImage = ogImage ?? new URL(
+    image?.src ?? '/og-default.png',
+    Astro.site
+).toString();
 ---
 
 <!-- Theme init: set before paint to avoid a flash of the wrong theme.

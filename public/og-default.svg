@@ -1,0 +1,69 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="630"
+     viewBox="0 0 1200 630">
+
+    <rect width="1200" height="630" fill="#FAF7F5"/>
+
+    <circle cx="1180" cy="0" r="320" fill="#E8E0F0"/>
+    <circle cx="0" cy="630" r="190" fill="#DCE9E3"/>
+
+    <rect x="30" y="30" width="1140" height="570"
+          rx="20" fill="none" stroke="#B9A9BC"
+          stroke-width="2"/>
+
+    <text x="80" y="110"
+          font-family="Georgia, Liberation Serif, serif"
+          font-style="italic"
+          font-size="50" fill="#352B40">Kayan Clarke</text>
+
+    <text x="80" y="170"
+          font-family="sans-serif"
+          font-size="20" letter-spacing="4"
+          fill="#914C69">A PERSONAL DIGITAL GARDEN</text>
+
+    <text x="80" y="286"
+          font-family="Georgia, Liberation Serif, serif"
+          font-size="74" fill="#352B40">A life of curiosity,</text>
+
+    <text x="80" y="374"
+          font-family="Georgia, Liberation Serif, serif"
+          font-size="74" fill="#352B40">faith &amp; learning.</text>
+
+    <g font-family="sans-serif" font-size="22"
+       text-anchor="middle" fill="#352B40">
+
+        <rect x="80" y="424" width="198" height="48"
+              rx="24" fill="#E8E0F0"/>
+        <text x="179" y="456">Technology</text>
+
+        <rect x="294" y="424" width="170" height="48"
+              rx="24" fill="#DCE9E3"/>
+        <text x="379" y="456">Research</text>
+
+        <rect x="480" y="424" width="206" height="48"
+              rx="24" fill="#F0DFE5"/>
+        <text x="583" y="456">Motherhood</text>
+
+        <rect x="702" y="424" width="124" height="48"
+              rx="24" fill="#EFE5D7"/>
+        <text x="764" y="456">Faith</text>
+    </g>
+
+    <path d="M80 504 H1120"
+          stroke="#DED4D8" stroke-width="2"/>
+
+    <text x="80" y="556"
+          font-family="sans-serif"
+          font-size="24"
+          fill="#914C69">notes.kayanhales.org</text>
+
+    <g transform="translate(1090 550)"
+       stroke="#B87991" stroke-width="5"
+       stroke-linecap="round">
+        <path d="M-18 0 H18"/>
+        <path d="M0 -18 V18"/>
+        <path d="M-13 -13 L13 13"/>
+        <path d="M-13 13 L13 -13"/>
+    </g>
+</svg>
