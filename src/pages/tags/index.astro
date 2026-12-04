@@ -53,10 +53,9 @@ const tags = [...tagCounts.entries()].sort(
 
             <section class="tag-collection">
                 <p class="summary">
-                    {tags.length} {tags.length === 1 ? 'tag' : 'tags'}
-                    across
-                    {posts.length} {posts.length === 1 ? 'note' : 'notes'}
-                </p>
+  {`${tags.length} ${tags.length === 1 ? 'tag' : 'tags'} across ${posts.length} ${posts.length === 1 ? 'note' : 'notes'}`}
+</p>
+
 
                 {tags.length > 0 ? (
                     <div class="tag-cloud">
