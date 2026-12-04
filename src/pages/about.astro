@@ -1,27 +1,369 @@
+
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
-import Layout from '../layouts/BlogPost.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
 ---
 
-<Layout
-	title="About Kayan"
-	description="Who is Kayan Clarke?"
-	pubDate={new Date('August 02 2026')}
-	{/*heroImage={AboutHeroImage}*/}
->
-	<p>
-		Hey, I'm Kayan. I am a Technical Educator and Observability Solutions Engineer.  
-		I'm a lifelong learner who enjoys making complicated ideas easy to understand.
-	</p>
-	<p>
-		This is where I document what I'm learning across software engineering, cloud infrastructure, 
-		artifical intelligence, Scripture, career, motherhood, immigration and everyday life.
-	</p>
-	<p>
-		These are working notes rather than declarations of expertise. Some will be reflections, 
-		some will be polished tutorials, while others will continue evolving as I learn.
-	</p>
-	<p>
-		For more information on who I am, visit <a href="https://kayanhales.org">https://kayanhales.org</a>
-	</p>
-</Layout>
+<!doctype html>
+<html lang="en">
+    <head>
+        <BaseHead
+            title={`About | ${SITE_TITLE}`}
+            description="Meet Kayan Clarke, a technologist, lifelong learner, mother, and follower of Christ."
+        />
+    </head>
+
+    <body>
+        <Header />
+
+        <main class="about">
+
+            <!-- Introduction -->
+            <section class="intro">
+                <span class="eyebrow">
+                    The person behind the notes
+                </span>
+
+                <h1>Hi, I'm Kayan.</h1>
+
+                <p class="lead">
+                    A lifelong learner, technologist, mother,
+                    researcher at heart, and follower of Christ.
+                </p>
+
+                <p>
+                    Originally from Jamaica, I now call Michigan
+                    home. I'm drawn to understanding how things
+                    work, asking meaningful questions, and making
+                    complicated ideas easier to understand.
+                </p>
+
+                <p>
+                    My interests rarely fit neatly into a single
+                    category. I enjoy exploring the intersection
+                    of technology, faith, research, motherhood,
+                    and everyday life.
+                </p>
+            </section>
+
+            <!-- Personal interests -->
+            <section class="identities">
+                <h2>The things that make me, me.</h2>
+
+                <div class="identity-grid">
+
+                    <a href="/topics/technology/"
+                       class="identity-card category-lavender">
+                        <h3>The technologist</h3>
+                        <p>
+                            With a professional background in
+                            observability and technical education,
+                            I'm curious about Linux, open source,
+                            infrastructure, security, and digital
+                            ownership.
+                        </p>
+                        <span>Explore technology →</span>
+                    </a>
+
+                    <a href="/topics/research/"
+                       class="identity-card category-sage">
+                        <h3>The lifelong student</h3>
+                        <p>
+                            I'm pursuing a master's degree in
+                            data science at the University of
+                            Michigan-Dearborn, with a growing
+                            interest in maternal health and
+                            research that makes a difference.
+                        </p>
+                        <span>Explore research →</span>
+                    </a>
+
+                    <a href="/topics/motherhood/"
+                       class="identity-card category-rose">
+                        <h3>The mother</h3>
+                        <p>
+                            Motherhood is one of the most
+                            transformative parts of my life.
+                            I'm learning about raising children,
+                            navigating change, and being
+                            intentional about the everyday.
+                        </p>
+                        <span>Explore motherhood →</span>
+                    </a>
+
+                    <a href="/topics/faith/"
+                       class="identity-card category-sand">
+                        <h3>The believer</h3>
+                        <p>
+                            My Christian faith shapes how I
+                            understand purpose, identity,
+                            relationships, and the world around
+                            me. I enjoy studying Scripture and
+                            wrestling with difficult questions.
+                        </p>
+                        <span>Explore faith →</span>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Purpose of the website -->
+            <section class="garden">
+                <span class="eyebrow">About this space</span>
+
+                <h2>Why a digital garden?</h2>
+
+                <p>
+                    I've always enjoyed learning, but I wanted
+                    somewhere to collect my thoughts beyond
+                    notebooks, bookmarks, and unfinished documents.
+                </p>
+
+                <blockquote>
+                    These are working notes rather than
+                    declarations of expertise.
+                </blockquote>
+
+                <p>
+                    Some notes will be personal reflections.
+                    Others will be polished technical tutorials,
+                    research explorations, or experiments that
+                    are still taking shape.
+                </p>
+
+                <p>
+                    I don't expect everything here to be perfect
+                    or complete. This is a space to learn in
+                    public, think deeply, ask better questions,
+                    and leave room for growth.
+                </p>
+
+                <a href="/blog/" class="btn">
+                    Explore my notes →
+                </a>
+            </section>
+
+            <!-- Contact and external links -->
+            <section class="connect">
+                <h2>Let's connect.</h2>
+
+                <p>
+                    You can find more about my professional
+                    background, projects, and other interests
+                    through the links below.
+                </p>
+
+                <div class="connect-links">
+                    <a href="https://kayanhales.org">
+                        Personal website ↗
+                    </a>
+
+                    <a href="https://github.com/kayanhales">
+                        GitHub ↗
+                    </a>
+
+                    <a href="/rss.xml">
+                        RSS feed ↗
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <Footer />
+    </body>
+</html>
+
+<style>
+    .about {
+        width: 820px;
+        padding-top: 4rem;
+        padding-bottom: 5rem;
+    }
+
+    .intro {
+        padding-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: rgb(var(--accent));
+        margin-bottom: 1rem;
+    }
+
+    .intro h1 {
+        font-size: clamp(3rem, 7vw, 4.5rem);
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+        margin: 0 0 1.5rem;
+    }
+
+    .intro .lead {
+        font-size: 1.35rem;
+        line-height: 1.65;
+        color: rgb(var(--gray));
+        margin-bottom: 1.75rem;
+        max-width: 650px;
+    }
+
+    .intro p,
+    .garden p,
+    .connect p {
+        line-height: 1.85;
+        max-width: 720px;
+    }
+
+    .identities,
+    .garden,
+    .connect {
+        border-top: 1px solid rgb(var(--gray-light));
+        padding-top: 2.5rem;
+        margin-top: 2rem;
+    }
+
+    .about h2 {
+        font-size: clamp(1.8rem, 4vw, 2.3rem);
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Personal interest cards */
+
+    .identity-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .identity-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--category-bg);
+        color: rgb(var(--black));
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        padding: 1.75rem;
+        text-decoration: none;
+        transition:
+            transform 0.2s ease,
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .identity-card:hover {
+        transform: translateY(-3px);
+        border-color: rgb(var(--accent));
+        box-shadow: 0 6px 20px rgba(var(--black), 0.07);
+    }
+
+    .identity-card h3 {
+        font-size: 1.5rem;
+        margin: 0 0 0.75rem;
+    }
+
+    .identity-card p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin: 0 0 1.25rem;
+    }
+
+    .identity-card span {
+        margin-top: auto;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: rgb(var(--gray-dark));
+    }
+
+    /* Digital garden */
+
+    .garden {
+        margin-top: 3.5rem;
+    }
+
+    .garden blockquote {
+        font-family: var(--font-heading);
+        font-size: clamp(1.4rem, 3vw, 1.8rem);
+        line-height: 1.5;
+        font-style: italic;
+        color: rgb(var(--heading));
+        background: rgba(var(--lavender), 0.12);
+        border-left: 3px solid rgb(var(--lavender));
+        border-radius: 0 var(--radius) var(--radius) 0;
+        padding: 1.5rem 2rem;
+        margin: 2rem 0;
+    }
+
+    .garden .btn {
+        display: inline-block;
+        margin-top: 0.75rem;
+    }
+
+    /* External links */
+
+    .connect {
+        margin-top: 3.5rem;
+    }
+
+    .connect-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    .connect-links a {
+        display: inline-block;
+        padding: 0.65rem 1rem;
+        border: 1px solid rgb(var(--gray-light));
+        border-radius: 999px;
+        color: rgb(var(--accent));
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: border-color 0.2s ease;
+    }
+
+    .connect-links a:hover {
+        border-color: rgb(var(--accent));
+        background: rgb(var(--card-bg));
+    }
+
+    @media (max-width: 600px) {
+        .about {
+            padding-top: 2rem;
+        }
+
+        .intro .lead {
+            font-size: 1.15rem;
+        }
+
+        .identity-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .identity-card {
+            padding: 1.5rem;
+        }
+
+        .garden blockquote {
+            padding: 1.25rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .identity-card {
+            transition: none;
+        }
+
+        .identity-card:hover {
+            transform: none;
+        }
+    }
+</style>
