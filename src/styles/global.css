@@ -9,36 +9,71 @@
 *::after {
 	box-sizing: border-box;
 }
+
 :root {
-	--black: 0, 0, 0;
-	--bg: 255, 255, 255;
-	--card-bg: 255, 255, 255;
-	--heading: 110, 0, 255; /* Electric Violet */
-	--accent: 214, 0, 111; /* Neon Magenta */
-	--accent2: 0, 144, 218; /* Neon Cyan-Blue */
-	--lime: 255, 95, 0; /* Neon Orange */
-	--mint: 166, 255, 0; /* Neon Lime */
-	--gray: 148, 148, 148;
-	--gray-light: 221, 221, 221;
-	--gray-dark: 0,0,0;
-	--btn-bg: var(--accent);
-	--btn-bg-hover: var(--heading);
-	--font-sans: 'Zen Maru Gothic', ui-sans-serif, system-ui, sans-serif;
-	--font-heading: 'Zen Maru Gothic', ui-sans-serif, system-ui, sans-serif;
-	--font-logo: 'Caveat', cursive;
-	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    /* Core colors */
+    --black: 53, 43, 64;
+    --bg: 250, 247, 245;
+    --card-bg: 255, 252, 250;
+
+    /* Brand colors */
+    --heading: 53, 43, 64;
+    --accent: 145, 76, 105;
+    --accent2: 66, 112, 103;
+    --lime: 169, 154, 203;
+    --mint: 220, 233, 227;
+
+    /* Supporting colors */
+    --rose: 184, 121, 145;
+    --lavender: 169, 154, 203;
+    --sage: 100, 143, 135;
+    --sand: 239, 229, 215;
+
+    /* Neutral colors */
+    --gray: 112, 102, 116;
+    --gray-light: 222, 212, 216;
+    --gray-dark: 65, 56, 71;
+
+    /* Buttons */
+    --btn-bg: var(--heading);
+    --btn-bg-hover: var(--accent);
+
+    /* Typography */
+    --font-sans: 'Atkinson', system-ui, sans-serif;
+    --font-heading: Georgia, 'Times New Roman', serif;
+    --font-logo: 'Caveat', cursive;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Layout */
+    --content-width: 720px;
+    --page-width: 1040px;
+    --radius: 12px;
 }
+
 :root[data-theme='dark'] {
-	--black: 240, 240, 240;
-	--bg: 22, 22, 24;
-	--card-bg: 34, 34, 38;
-	--heading: 179, 102, 255; /* bright neon violet, for contrast on dark gray bg */
-	--accent: 255, 77, 196; /* bright neon magenta, for contrast on dark gray bg */
-	--accent2: 56, 189, 255; /* bright neon cyan-blue, for contrast on dark gray bg */
-	--gray: 165, 165, 170;
-	--gray-light: 52, 52, 56;
-	--gray-dark: 235, 235, 235;
+    --black: 240, 232, 239;
+    --bg: 28, 24, 33;
+    --card-bg: 39, 34, 46;
+
+    --heading: 235, 221, 239;
+    --accent: 224, 160, 185;
+    --accent2: 155, 201, 185;
+    --lime: 185, 170, 220;
+    --mint: 49, 73, 65;
+
+    --rose: 224, 160, 185;
+    --lavender: 185, 170, 220;
+    --sage: 155, 201, 185;
+    --sand: 77, 64, 54;
+
+    --gray: 182, 170, 188;
+    --gray-light: 67, 58, 76;
+    --gray-dark: 220, 211, 225;
+
+    --btn-bg: 112, 67, 94;
+    --btn-bg-hover: 137, 83, 115;
 }
+
 body {
 	font-family: var(--font-sans);
 	margin: 0;
@@ -48,8 +83,8 @@ body {
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
-	font-size: 16px;
-	line-height: 1.6;
+	font-size: 17px;
+	line-height: 1.75;
 	transition: background-color 0.2s ease, color 0.2s ease;
 }
 ::selection {
@@ -57,10 +92,10 @@ body {
 	color: rgb(10, 14, 16);
 }
 main {
-	width: 600px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
+    width: var(--content-width);
+    max-width: calc(100% - 2em);
+    margin: auto;
+    padding: 3em 1em;
 }
 h1,
 h2,
