@@ -1,0 +1,152 @@
+
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { TOPICS } from '../../topics';
+import { SITE_TITLE } from '../../consts';
+import { getPublishedPosts } from '../../utils/posts';
+import { getReadingTime } from '../../utils/readingTime';
+
+export function getStaticPaths() {
+    return TOPICS.map((topic) => ({
+        params: { topic: topic.id },
+        props: { topic },
+    }));
+}
+
+const { topic } = Astro.props;
+
+const posts = (await getPublishedPosts())
+    .filter((post) => post.data.category === topic.id)
+    .sort((a, b) =>
+        b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+    );
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <BaseHead
+            title={`${topic.title} | ${SITE_TITLE}`}
+            description={topic.description}
+        />
+    </head>
+    <body>
+        <Header />
+        <main>
+            <a class="back-link" href="/#topics">
+                ← All topics
+            </a>
+
+            <header class="topic-intro">
+                <span class="eyebrow">Explore the garden</span>
+                <h1>{topic.title}</h1>
+                <p>{topic.description}</p>
+            </header>
+
+            {posts.length > 0 ? (
+                <section class="posts" aria-label="Notes">
+                    {posts.map((post) => (
+                        <article>
+                            <a href={`/blog/${post.id}/`}>
+                                <div class="meta">
+                                    <FormattedDate date={post.data.pubDate} />
+                                    <span>·</span>
+                                    <span>
+                                        {getReadingTime(post.body ?? '')}
+                                    </span>
+                                </div>
+                                <h2>{post.data.title}</h2>
+                                <p>{post.data.description}</p>
+                            </a>
+                        </article>
+                    ))}
+                </section>
+            ) : (
+                <div class="empty-state">
+                    <h2>Something is growing here.</h2>
+                    <p>
+                        Notes on this topic are still taking root.
+                        Check back another time.
+                    </p>
+                    <a href="/blog/">Explore other notes →</a>
+                </div>
+            )}
+        </main>
+        <Footer />
+    </body>
+</html>
+
+<style>
+    .back-link {
+        font-size: 0.85rem;
+        color: rgb(var(--accent));
+        text-decoration: none;
+    }
+
+    .topic-intro {
+        margin: 2.5rem 0 3rem;
+    }
+
+    .eyebrow {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: rgb(var(--accent));
+        font-weight: 700;
+    }
+
+    .topic-intro h1 {
+        font-size: clamp(2.8rem, 7vw, 4rem);
+        margin-top: 0.6rem;
+    }
+
+    .topic-intro p {
+        color: rgb(var(--gray));
+    }
+
+    article {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid rgb(var(--gray-light));
+    }
+
+    article a {
+        display: block;
+        text-decoration: none;
+    }
+
+    article h2 {
+        font-size: 1.5rem;
+        margin: 0.5rem 0;
+    }
+
+    article a:hover h2 {
+        color: rgb(var(--accent));
+    }
+
+    article p {
+        margin: 0;
+        color: rgb(var(--gray));
+        font-size: 0.95rem;
+    }
+
+    .meta {
+        display: flex;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        color: rgb(var(--gray));
+    }
+
+    .empty-state {
+        background: rgb(var(--card-bg));
+        border: 1px solid rgb(var(--gray-light));
+        border-radius: var(--radius);
+        padding: 2rem;
+    }
+
+    .empty-state h2 {
+        font-size: 1.5rem;
+    }
+</style>

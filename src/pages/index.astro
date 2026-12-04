@@ -1,132 +1,377 @@
+
 ---
 import BaseHead from '../components/BaseHead.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import {
+    SITE_DESCRIPTION,
+    SITE_TITLE,
+    SITE_TAGLINE,
+} from '../consts';
+import { TOPICS } from '../topics';
 import { getPublishedPosts } from '../utils/posts';
 import { getReadingTime } from '../utils/readingTime';
 
-const recentPosts = (await getPublishedPosts())
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-	.slice(0, 5);
+const posts = await getPublishedPosts();
+
+const recentPosts = [...posts]
+    .sort((a, b) =>
+        b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+    )
+    .slice(0, 5);
+
+const featuredTopics = TOPICS.filter(
+    (topic) => topic.id !== 'life'
+);
 ---
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1 class="intro">
-				<span class="brand">Welcome!</span><br /> Here, you'll find my notes on a variety of topics,
-				including <span class="topic topic-a">technology</span>, <span class="topic topic-b">faith</span>,
-				<span class="topic topic-c">career</span>, <span class="topic topic-d">motherhood</span>,
-				<span class="topic topic-e">immigration</span> and <span class="topic topic-a">everyday life</span>.
-			</h1>
-			<section class="recent-posts">
-				<ul>
-					{
-						recentPosts.map((post) => (
-							<li>
-								<a href={`/blog/${post.id}/`}>
-									<div class="meta">
-										<span class="date">
-											<FormattedDate date={post.data.pubDate} />
-										</span>
-										<span aria-hidden="true">&middot;</span>
-										<span class="read-time">{getReadingTime(post.body ?? '')}</span>
-									</div>
-									<h4 class="title">{post.data.title}</h4>
-									<p class="teaser">{post.data.description}</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-				<a href="/blog" class="btn all-link">view all notes &rarr;</a>
-			</section>
-		</main>
-		<Footer />
-	</body>
+    <head>
+        <BaseHead
+            title={SITE_TITLE}
+            description={SITE_DESCRIPTION}
+        />
+    </head>
+
+    <body>
+        <Header />
+
+        <main class="home">
+
+            <!-- Hero -->
+            <section class="hero">
+                <span class="eyebrow">
+                    A personal digital garden
+                </span>
+
+                <h1>{SITE_TAGLINE}</h1>
+
+                <p class="hero-description">
+                    Exploring technology, motherhood, research,
+                    and everything in between. A little corner
+                    of the internet to think, learn, create,
+                    and grow.
+                </p>
+
+                <a href="/blog/" class="btn">
+                    Explore my notes →
+                </a>
+            </section>
+
+            <!-- Topics -->
+            <section id="topics" class="topics-section">
+                <div class="section-heading">
+                    <h2>Explore by topic</h2>
+                    <p>Follow whichever curiosity speaks to you.</p>
+                </div>
+
+                <div class="topic-grid">
+                    {featuredTopics.map((topic) => (
+                        <a
+                            href={`/topics/${topic.id}/`}
+                            class:list={['topic-card', topic.color]}
+                        >
+                            <div class="topic-top">
+                                <h3>{topic.title}</h3>
+                                <span aria-hidden="true">↗</span>
+                            </div>
+
+                            <p>{topic.description}</p>
+
+                            <span class="topic-count">
+                                {posts.filter(
+                                    (post) =>
+                                        post.data.category === topic.id
+                                ).length} notes
+                            </span>
+                        </a>
+                    ))}
+                </div>
+
+                <a href="/topics/life/" class="life-link">
+                    Also exploring life, career & immigration →
+                </a>
+            </section>
+
+            <!-- Recent posts -->
+            <section class="recent-posts">
+                <div class="section-heading">
+                    <h2>Recently published</h2>
+                    <p>Fresh thoughts from the garden.</p>
+                </div>
+
+                {recentPosts.map((post) => (
+                    <article class="post">
+                        <div class="post-category">
+                            <a href={`/topics/${post.data.category}/`}>
+                                {TOPICS.find(
+                                    (topic) =>
+                                        topic.id === post.data.category
+                                )?.title}
+                            </a>
+                        </div>
+
+                        <a
+                            class="post-link"
+                            href={`/blog/${post.id}/`}
+                        >
+                            <h3>{post.data.title}</h3>
+                            <p>{post.data.description}</p>
+
+                            <div class="meta">
+                                <FormattedDate date={post.data.pubDate} />
+                                <span>·</span>
+                                <span>
+                                    {getReadingTime(post.body ?? '')}
+                                </span>
+                            </div>
+                        </a>
+                    </article>
+                ))}
+
+                <a href="/blog/" class="all-notes">
+                    View all notes →
+                </a>
+            </section>
+
+        </main>
+
+        <Footer />
+    </body>
 </html>
+
 <style>
-	.intro {
-		color: rgb(var(--gray-dark));
-	}
-	.intro .brand {
-		font-family: var(--font-logo);
-		color: rgb(var(--heading));
-	}
-	.intro .topic {
-		display: inline-block;
-		padding: 0 0.25em;
-		border-radius: 0.35em;
-		white-space: nowrap;
-		margin: 0.1em 0 0.1em 0;
-	}
-	.topic-a {
-		background: rgb(var(--accent2));
-		color: #fff;
-	}
-	.topic-b {
-		background: rgb(var(--heading));
-		color: #fff;
-	}
-	.topic-c {
-		background: rgb(var(--accent));
-		color: #fff;
-	}
-	.topic-d {
-		background: rgb(var(--mint));
-		color: rgb(var(--heading));
-	}
-	.topic-e {
-		background: rgb(var(--lime));
-		color: #fff;
-	}
-	.recent-posts {
-		margin-top: 3em;
-	}
-	.recent-posts ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-	.recent-posts li {
-		border-bottom: 1px solid rgb(var(--gray-light));
-	}
-	.recent-posts ul a {
-		display: flex;
-		flex-direction: column;
-		gap: 0.2em;
-		padding: 1em 0;
-		text-decoration: none;
-		color: rgb(var(--black));
-	}
-	.recent-posts .meta {
-		display: flex;
-		gap: 0.4em;
-		white-space: nowrap;
-		font-size: 0.7em;
-		color: rgb(var(--gray));
-	}
-	.recent-posts .title {
-		margin: 0;
-	}
-	.recent-posts .teaser {
-		margin: 0;
-		font-size: 0.85em;
-		color: rgb(var(--gray));
-	}
-	.recent-posts a:hover .title {
-		text-decoration: underline;
-		text-decoration-color: rgb(var(--accent2));
-		text-decoration-thickness: 2px;
-	}
-	.all-link {
-		margin-top: 1.5em;
-	}
+    .home {
+        width: var(--page-width);
+        padding-top: 4rem;
+        padding-bottom: 5rem;
+    }
+
+    .hero {
+        max-width: 780px;
+        padding: 2rem 0 4rem;
+    }
+
+    .eyebrow {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: rgb(var(--accent));
+        margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.8rem, 6.5vw, 4.8rem);
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+        margin: 0 0 1.5rem;
+        max-width: 760px;
+    }
+
+    .hero-description {
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: rgb(var(--gray));
+        max-width: 580px;
+        margin-bottom: 2rem;
+    }
+
+    .hero .btn {
+        padding: 1rem 1.5rem;
+    }
+
+    .topics-section,
+    .recent-posts {
+        margin-top: 3rem;
+    }
+
+    .section-heading {
+        margin-bottom: 1.75rem;
+    }
+
+    .section-heading h2 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .section-heading p {
+        margin: 0;
+        color: rgb(var(--gray));
+        font-size: 0.95rem;
+    }
+
+    .topic-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .topic-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.75rem;
+        min-height: 180px;
+        border-radius: var(--radius);
+        text-decoration: none;
+        color: rgb(var(--black));
+        border: 1px solid transparent;
+        transition:
+            transform 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .topic-card:hover {
+        transform: translateY(-3px);
+        border-color: rgb(var(--accent));
+    }
+
+    .topic-card.lavender {
+        background: rgba(var(--lavender), 0.23);
+    }
+
+    .topic-card.sage {
+        background: rgba(var(--sage), 0.18);
+    }
+
+    .topic-card.rose {
+        background: rgba(var(--rose), 0.18);
+    }
+
+    .topic-card.sand {
+        background: rgb(var(--sand));
+    }
+
+    .topic-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .topic-top h3 {
+        font-size: 1.65rem;
+        margin: 0;
+    }
+
+    .topic-top span {
+        font-size: 1.3rem;
+    }
+
+    .topic-card p {
+        font-size: 0.95rem;
+        margin: 0.75rem 0 1rem;
+    }
+
+    .topic-count {
+        margin-top: auto;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: rgb(var(--gray-dark));
+    }
+
+    .life-link,
+    .all-notes {
+        display: inline-block;
+        margin-top: 1.5rem;
+        color: rgb(var(--accent));
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .life-link:hover,
+    .all-notes:hover {
+        text-decoration: underline;
+    }
+
+    .recent-posts {
+        margin-top: 5rem;
+    }
+
+    .post {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid rgb(var(--gray-light));
+    }
+
+    .post-category {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgb(var(--accent));
+        margin-bottom: 0.6rem;
+    }
+
+    .post-category a {
+        text-decoration: none;
+    }
+
+    .post-category a:hover {
+        text-decoration: underline;
+    }
+
+    .post-link {
+        display: block;
+        text-decoration: none;
+    }
+
+    .post h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .post-link:hover h3 {
+        color: rgb(var(--accent));
+    }
+
+    .post p {
+        color: rgb(var(--gray));
+        font-size: 0.95rem;
+        margin: 0 0 0.75rem;
+    }
+
+    .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        color: rgb(var(--gray));
+        font-size: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .home {
+            padding-top: 2rem;
+        }
+
+        .hero {
+            padding: 1rem 0 2rem;
+        }
+
+        .topic-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .topic-card {
+            min-height: 150px;
+            padding: 1.5rem;
+        }
+
+        .recent-posts {
+            margin-top: 3rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .topic-card {
+            transition: none;
+        }
+
+        .topic-card:hover {
+            transform: none;
+        }
+    }
 </style>

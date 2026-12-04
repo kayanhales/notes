@@ -22,9 +22,10 @@ import ThemeToggle from './ThemeToggle.astro';
 <style>
 	header {
 		margin: 0 auto;
-		width: 600px;
+		width: var(--page-width);
 		max-width: calc(100% - 2em);
-		padding: 2em 1em 0 1em;
+		padding-bottom: 1.25rem;
+		border-bottom: 1px solid rgb(var(--gray-light));
 	}
 	h2 {
 		margin: 0;
