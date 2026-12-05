@@ -376,7 +376,7 @@ Coming out of it, I have practical exposure to:
 
 I also learned some important operational lessons.
 
-Use `tmux` when performing lengthy maintenance operations over SSH. Create backups before making significant changes. Preserve the original data before attempting repairs. Verify your assumptions before making destructive changes.
+**Use `tmux` when performing lengthy maintenance operations over SSH.** Create backups before making significant changes. Preserve the original data before attempting repairs. Verify your assumptions before making destructive changes.
 
 And perhaps most importantly, don't confuse a successful recovery with a confirmed root cause.
 
