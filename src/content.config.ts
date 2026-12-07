@@ -23,6 +23,7 @@ const blog = defineCollection({
 				'life',
 			]).default('life'),
 			draft: z.boolean().default(false),
+			syndicate: z.boolean().optional(),
 		}),
 });
 

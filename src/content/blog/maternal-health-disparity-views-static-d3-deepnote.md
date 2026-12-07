@@ -13,6 +13,7 @@ tags:
 - polars
 - deepnote
 category: research
+syndicate: true
 ---
 
 > Field notes from a data science Master's student exploring public health
