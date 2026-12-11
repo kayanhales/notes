@@ -13,8 +13,6 @@ tags:
 category: technology
 ---
 
->How I saved my ENS and POAPs after getting hacked
-
 I was minding my own business when my phone blew up with notifications.
 
 MetaMask. Rainbow. One after another. By the time I unlocked my screen, over $400 was gone. 200 aBasUSDC I had quietly earning yield on AAVE, another 9 USDC, and most of my ETH... just GONE. Confirmed. Irreversible.
